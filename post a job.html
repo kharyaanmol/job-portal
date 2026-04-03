@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | JobPortal Pro</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Vibrant Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .post-hero {
+            padding: 10rem 0 4rem;
+            background: linear-gradient(to bottom, #05050A, rgba(10, 10, 15, 0.9)), url('hero_bg.png') center/cover;
+            background-blend-mode: overlay;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .form-panel {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, rgba(112, 0, 255, 0.1), rgba(255, 0, 127, 0.05));
+            border: 1px solid rgba(112, 0, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .form-control-pro {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            transition: var(--transition-fast);
+            font-family: var(--font-body);
+        }
+
+        .form-control-pro:focus {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--electric-blue);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+            outline: none;
+        }
+
+        .form-control-pro::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        select.form-control-pro {
+            appearance: none;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: white;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNav">
+        <div class="container py-2">
+            <a class="navbar-brand brand-font" href="index.html">
+                JOB<span class="text-gradient-alt">PORTAL</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-1" style="text-shadow: 0 0 10px #FF007F;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="find%20jobs.html">Find Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Compaines.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About%20us.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mt-4 mt-lg-0">
+                    <a href="login.html"
+                        class="btn btn-light w-100 w-lg-auto text-decoration-none text-center">Login</a>
+                    <a href="post%20a%20job.html"
+                        class="btn btn-primary w-100 w-lg-auto text-nowrap text-decoration-none"
+                        style="box-shadow: 0 0 15px rgba(255,0,127,0.5);">Post a Job <i
+                            class="fa-solid fa-bolt ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="post-hero text-center">
+        <div class="container reveal">
+            <h1 class="display-4 font-heading fw-bold"><span class="text-gradient">Hire Top</span> Talent Now</h1>
+            <p class="fs-5 text-muted max-w-700 mx-auto mt-3">
+                Reach over 2M+ pre-vetted engineers, designers, and product leaders instantly. Create your premium
+                listing below.
+            </p>
+        </div>
+    </header>
+
+    <!-- Post a Job Section -->
+    <section class="container mb-5 pb-5 mt-5">
+        <div class="row g-5">
+
+            <!-- Form Area -->
+            <div class="col-lg-8 reveal" style="transition-delay: 100ms;">
+                <div class="form-panel">
+
+                    <form>
+                        <!-- Job Details -->
+                        <div class="mb-5">
+                            <h3 class="section-title">1. Job Details</h3>
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <label class="form-label text-muted small fw-bold">Job Title</label>
+                                    <input type="text" class="form-control-pro"
+                                        placeholder="e.g. Senior Frontend Engineer" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Employment Type</label>
+                                    <select class="form-control-pro">
+                                        <option style="background-color: #1a1a24; color: white;">Full-Time</option>
+                                        <option style="background-color: #1a1a24; color: white;">Contract</option>
+                                        <option style="background-color: #1a1a24; color: white;">Freelance</option>
+                                        <option style="background-color: #1a1a24; color: white;">Internship</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Location Setup</label>
+                                    <select class="form-control-pro">
+                                        <option style="background-color: #1a1a24; color: white;">Fully Remote</option>
+                                        <option style="background-color: #1a1a24; color: white;">Hybrid</option>
+                                        <option style="background-color: #1a1a24; color: white;">On-Site</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted small fw-bold">Location (City, Country)</label>
+                                    <input type="text" class="form-control-pro" placeholder="e.g. San Francisco, CA">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Min Salary (USD)</label>
+                                    <input type="number" class="form-control-pro" placeholder="e.g. 120000">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Max Salary (USD)</label>
+                                    <input type="number" class="form-control-pro" placeholder="e.g. 180000">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Company Details -->
+                        <div class="mb-5">
+                            <h3 class="section-title">2. Company Details</h3>
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Company Name</label>
+                                    <input type="text" class="form-control-pro" placeholder="e.g. Stripe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted small fw-bold">Company Website URL</label>
+                                    <input type="url" class="form-control-pro" placeholder="https://example.com"
+                                        required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted small fw-bold">Logo URL</label>
+                                    <input type="url" class="form-control-pro"
+                                        placeholder="Link to your company logo png/svg">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-5">
+                            <h3 class="section-title">3. Description & Requirements</h3>
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <label class="form-label text-muted small fw-bold">Job Description</label>
+                                    <textarea class="form-control-pro" rows="6"
+                                        placeholder="Describe the role, responsibilities, and ideal candidate..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted small fw-bold">Required Skills (Comma
+                                        separated)</label>
+                                    <input type="text" class="form-control-pro"
+                                        placeholder="e.g. React, Node.js, AWS, TypeScript">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 pt-3 border-top border-dark">
+                            <button type="button" class="btn btn-primary w-100 py-3 fs-5 rounded-pill fw-bold">Launch
+                                Premium Listing <i class="fa-solid fa-rocket ms-2"></i></button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Sidebar Info -->
+            <div class="col-lg-4 reveal" style="transition-delay: 300ms;">
+                <div class="benefit-card position-sticky" style="top: 100px;">
+                    <i class="fa-solid fa-crown text-warning fs-1 mb-3"
+                        style="filter: drop-shadow(0 0 10px rgba(255,234,0,0.5));"></i>
+                    <h3 class="brand-font mb-3">Premium Exposure</h3>
+                    <p class="text-muted text-start mb-4">When you post on JobPortal Pro, your listing bypasses the
+                        noise and reaches vetted top-tier talent automatically.</p>
+
+                    <ul class="list-unstyled text-start m-0">
+                        <li class="mb-3 d-flex align-items-center gap-2 text-white">
+                            <i class="fa-solid fa-check text-success"></i> Distributed to 150k+ daily visitors
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-2 text-white">
+                            <i class="fa-solid fa-check text-success"></i> Highlighted in "Hot Jobs"
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-2 text-white">
+                            <i class="fa-solid fa-check text-success"></i> Dedicated email blast feature
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-2 text-white">
+                            <i class="fa-solid fa-check text-success"></i> AI Matching candidate alerts
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-5 border-top border-dark" style="background: #020205;">
+        <div class="container pt-5">
+            <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand brand-font d-inline-block mb-4" href="index.html">
+                        JOB<span class="text-gradient-alt">PORTAL</span>
+                    </a>
+                    <p class="text-muted mb-4 pe-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        The definitive platform to discover hyper-growth opportunities and accelerate your trajectory.
+                    </p>
+                    <div class="d-flex gap-4 mt-5">
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-twitter"
+                                style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-linkedin-in"
+                                style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-github"
+                                style="transition: 0.3s;"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Platform</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="find%20jobs.html" class="text-muted text-decoration-none hover-primary">Browse Jobs</a>
+                        <a href="Compaines.html" class="text-muted text-decoration-none hover-primary">Companies</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Salaries</a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Resources</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Help Center</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Career Advice</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">API Docs</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-white mb-4 fw-bold">Access Premium Alerts</h5>
+                    <p class="text-muted mb-4">Subscribe to our advanced algorithms for exclusive role drops.</p>
+                    <div class="d-flex p-1 rounded-pill"
+                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <input type="email" class="form-control border-0 bg-transparent text-white ms-3"
+                            placeholder="Enter remote email address" style="box-shadow: none;">
+                        <button class="btn btn-primary btn-sm px-4 rounded-pill m-1">Get Access</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted"
+                style="font-size: 1rem;">
+                <p class="mb-2 mb-md-0">&copy; 2026 JobPortal Inc. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Pro Scripts -->
+    <script src="script.js"></script>
+</body>
+
+</html>

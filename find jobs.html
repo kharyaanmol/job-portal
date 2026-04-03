@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Jobs | JobPortal Pro</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Vibrant Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(to bottom, #05050A, rgba(10,10,15,0.9));
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        .filter-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--neon-pink);
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+        }
+        .job-card {
+            background: linear-gradient(145deg, rgba(30, 30, 50, 0.6), rgba(15, 15, 25, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.8rem;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+        .job-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--electric-blue);
+            box-shadow: 0 10px 30px rgba(0,240,255,0.1);
+        }
+        .job-logo {
+            width: 60px; height: 60px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .job-card:hover .job-logo {
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+            box-shadow: 0 0 15px rgba(0,240,255,0.3);
+        }
+        .badge-skill {
+            background: rgba(255,255,255,0.1);
+            color: #ccc; font-weight: 500;
+            padding: 0.4rem 0.8rem; border-radius: 50px;
+            font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNav">
+        <div class="container py-2">
+            <a class="navbar-brand brand-font" href="index.html">
+                JOB<span class="text-gradient-alt">PORTAL</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-1" style="text-shadow: 0 0 10px #FF007F;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="find%20jobs.html" style="color: var(--electric-blue) !important; text-shadow: 0 0 10px var(--electric-blue);">Find Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Compaines.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About%20us.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mt-4 mt-lg-0">
+                    <a href="login.html" class="btn btn-light w-100 w-lg-auto text-decoration-none text-center">Login</a>
+                    <a href="post%20a%20job.html" class="btn btn-primary w-100 w-lg-auto text-nowrap text-decoration-none">Post a Job <i class="fa-solid fa-bolt ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header text-center">
+        <div class="container">
+            <h1 class="display-4 font-heading fw-bold reveal"><span class="text-gradient">Discover</span> Premium Roles</h1>
+            <p class="fs-5 text-muted max-w-700 mx-auto mt-3 reveal" style="transition-delay: 100ms;">Find your next big career move. Filter top companies by tech stack, salary, and location.</p>
+            
+            <div class="search-container mt-5 reveal" style="transition-delay: 200ms; max-width: 800px;">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Title, skills, or company...">
+                </div>
+                <div class="search-divider d-none d-md-block"></div>
+                <div class="search-input-group">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="City or Remote">
+                </div>
+                <button class="btn btn-primary px-4 py-3 m-1 ms-0">Find Jobs</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="container py-5 mt-4">
+        <div class="row g-4 d-flex justify-content-between">
+            
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3 reveal" style="transition-delay: 100ms;">
+                <div class="filter-card">
+                    <h5 class="fw-bold mb-4 brand-font text-white border-bottom border-dark pb-3">Filters</h5>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-white mb-3">Job Type</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="fullTime" checked>
+                            <label class="form-check-label text-muted" for="fullTime">Full Time</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="partTime">
+                            <label class="form-check-label text-muted" for="partTime">Part Time</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="contract" checked>
+                            <label class="form-check-label text-muted" for="contract">Contract</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="freelance">
+                            <label class="form-check-label text-muted" for="freelance">Freelance</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-white mb-3">Location</h6>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="remote" checked>
+                            <label class="form-check-label text-muted" for="remote">Remote</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="onsite">
+                            <label class="form-check-label text-muted" for="onsite">On-Site</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input shadow-none" type="checkbox" id="hybrid">
+                            <label class="form-check-label text-muted" for="hybrid">Hybrid</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-white mb-3">Salary Range</h6>
+                        <input type="range" class="form-range" id="salaryRange" min="50" max="300" value="120">
+                        <div class="d-flex justify-content-between text-muted small mt-1">
+                            <span>$50k</span>
+                            <span>$120k+</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-outline-light w-100 rounded-pill py-2">Reset Filters</button>
+                </div>
+            </div>
+
+            <!-- Job Listings -->
+            <div class="col-lg-8">
+                <div class="d-flex justify-content-between align-items-center mb-4 reveal">
+                    <p class="m-0 text-muted">Showing <span class="text-white fw-bold">1,240</span> premium jobs</p>
+                    <select class="form-select w-auto bg-transparent text-white border-secondary shadow-none">
+                        <option style="background-color: #1a1a24; color: white;" value="1">Sort by: Most Relevant</option>
+                        <option style="background-color: #1a1a24; color: white;" value="2">Sort by: Newest</option>
+                        <option style="background-color: #1a1a24; color: white;" value="3">Sort by: Highest Salary</option>
+                    </select>
+                </div>
+
+                <!-- Job Card 1 -->
+                <div class="job-card mb-4 reveal" style="transition-delay: 200ms;">
+                    <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+                        <div class="job-logo">
+                            <i class="fa-brands fa-stripe" style="color: #635bff;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="brand-font mb-1">Senior Frontend Engineer</h4>
+                            <p class="text-muted mb-2"><span class="text-white fw-bold">Stripe</span> &bull; San Francisco, CA (Hybrid)</p>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <span class="badge-skill">React</span>
+                                <span class="badge-skill">TypeScript</span>
+                                <span class="badge-skill">Framer Motion</span>
+                                <span class="badge-skill fw-bold" style="background: rgba(0,240,255,0.1); color: #00F0FF; border: none;">$160k - $210k</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end mt-3 mt-md-0">
+                            <button class="btn btn-light rounded-pill px-4 fw-bold">Apply Now</button>
+                            <p class="text-muted small mt-2 mb-0">Posted 2 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 2 -->
+                <div class="job-card mb-4 reveal" style="transition-delay: 300ms; border-top: 2px solid var(--neon-pink);">
+                    <div class="position-absolute top-0 end-0 bg-danger text-white px-3 py-1 fw-bold small" style="border-bottom-left-radius: 15px; background: linear-gradient(45deg, var(--neon-pink), var(--deep-purple)) !important;">HOT</div>
+                    <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+                        <div class="job-logo">
+                            <i class="fa-brands fa-aws" style="color: #FF9900;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="brand-font mb-1">Cloud Solutions Architect</h4>
+                            <p class="text-muted mb-2"><span class="text-white fw-bold">Amazon Web Services</span> &bull; Seattle, WA (Remote)</p>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <span class="badge-skill">AWS</span>
+                                <span class="badge-skill">Kubernetes</span>
+                                <span class="badge-skill">Python</span>
+                                <span class="badge-skill fw-bold" style="background: rgba(0,240,255,0.1); color: #00F0FF; border: none;">$180k - $250k</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end mt-3 mt-md-0">
+                            <button class="btn btn-primary rounded-pill px-4 fw-bold shadow-none" style="animation: none;">Apply Now</button>
+                            <p class="text-muted small mt-2 mb-0">Posted 5 hours ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job Card 3 -->
+                <div class="job-card mb-4 reveal" style="transition-delay: 400ms;">
+                    <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+                        <div class="job-logo">
+                            <i class="fa-brands fa-discord" style="color: #5865F2;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="brand-font mb-1">Product Designer (UI/UX)</h4>
+                            <p class="text-muted mb-2"><span class="text-white fw-bold">Discord</span> &bull; Remote (Global)</p>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <span class="badge-skill">Figma</span>
+                                <span class="badge-skill">Design Systems</span>
+                                <span class="badge-skill">Prototyping</span>
+                                <span class="badge-skill fw-bold" style="background: rgba(0,240,255,0.1); color: #00F0FF; border: none;">$140k - $170k</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end mt-3 mt-md-0">
+                            <button class="btn btn-light rounded-pill px-4 fw-bold">Apply Now</button>
+                            <p class="text-muted small mt-2 mb-0">Posted 1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job Card 4 -->
+                <div class="job-card mb-4 reveal" style="transition-delay: 500ms;">
+                    <div class="d-flex flex-column flex-md-row gap-4 align-items-md-center">
+                        <div class="job-logo">
+                            <i class="fa-brands fa-github" style="color: #ffffff;"></i>
+                        </div>
+                        <div class="flex-grow-1">
+                            <h4 class="brand-font mb-1">Staff Backend Engineer</h4>
+                            <p class="text-muted mb-2"><span class="text-white fw-bold">GitHub</span> &bull; New York, NY (Hybrid)</p>
+                            <div class="d-flex flex-wrap gap-2 mt-3">
+                                <span class="badge-skill">Ruby on Rails</span>
+                                <span class="badge-skill">Go</span>
+                                <span class="badge-skill">PostgreSQL</span>
+                                <span class="badge-skill fw-bold" style="background: rgba(0,240,255,0.1); color: #00F0FF; border: none;">$190k - $270k</span>
+                            </div>
+                        </div>
+                        <div class="text-md-end mt-3 mt-md-0">
+                            <button class="btn btn-light rounded-pill px-4 fw-bold">Apply Now</button>
+                            <p class="text-muted small mt-2 mb-0">Posted 2 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-5 reveal" style="transition-delay: 600ms;">
+                    <button class="btn btn-outline-light px-5 py-3 rounded-pill fw-bold">Load More Jobs <i class="fa-solid fa-rotate-right ms-2"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-5 border-top border-dark" style="background: #020205;">
+        <div class="container pt-5">
+            <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand brand-font d-inline-block mb-4" href="index.html">
+                        JOB<span class="text-gradient-alt">PORTAL</span>
+                    </a>
+                    <p class="text-muted mb-4 pe-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        The definitive platform to discover hyper-growth opportunities and accelerate your trajectory.
+                    </p>
+                    <div class="d-flex gap-4 mt-5">
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-twitter" style="hover-color: var(--electric-blue); transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-linkedin-in" style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-github" style="transition: 0.3s;"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Platform</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="find%20jobs.html" class="text-muted text-decoration-none hover-primary">Browse Jobs</a>
+                        <a href="Compaines.html" class="text-muted text-decoration-none hover-primary">Companies</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Salaries</a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Resources</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Help Center</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Career Advice</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">API Docs</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-white mb-4 fw-bold">Access Premium Alerts</h5>
+                    <p class="text-muted mb-4">Subscribe to our advanced algorithms for exclusive role drops.</p>
+                    <div class="d-flex p-1 rounded-pill" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <input type="email" class="form-control border-0 bg-transparent text-white ms-3" placeholder="Enter remote email address" style="box-shadow: none;">
+                        <button class="btn btn-primary btn-sm px-4 rounded-pill m-1">Get Access</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted" style="font-size: 1rem;">
+                <p class="mb-2 mb-md-0">&copy; 2026 JobPortal Inc. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Pro Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

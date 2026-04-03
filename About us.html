@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | JobPortal Pro</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Vibrant Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .about-hero {
+            padding: 12rem 0 6rem;
+            background: linear-gradient(to bottom, #05050A, rgba(10,10,15,0.9));
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+        }
+        
+        .value-card {
+            background: linear-gradient(145deg, rgba(30, 30, 50, 0.5), rgba(15, 15, 25, 0.8));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            height: 100%;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+        }
+        .value-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 10px 40px rgba(255, 0, 127, 0.15);
+        }
+        
+        .icon-box {
+            width: 70px; height: 70px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; margin-bottom: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition-fast);
+        }
+        .value-card:hover .icon-box {
+            color: var(--neon-pink) !important;
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.4);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Connecting lines for exact grid alignment */
+        .team-avatar {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
+            border: 3px solid var(--electric-blue);
+            background: linear-gradient(45deg, var(--neon-pink), var(--electric-blue));
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 3rem; font-weight: bold; font-family: var(--font-heading);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNav">
+        <div class="container py-2">
+            <a class="navbar-brand brand-font" href="index.html">
+                JOB<span class="text-gradient-alt">PORTAL</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-1" style="text-shadow: 0 0 10px #FF007F;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="find%20jobs.html">Find Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Compaines.html">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About%20us.html" style="color: var(--cyber-yellow) !important; text-shadow: 0 0 10px var(--cyber-yellow);">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mt-4 mt-lg-0">
+                    <a href="login.html" class="btn btn-light w-100 w-lg-auto text-decoration-none text-center">Login</a>
+                    <a href="post%20a%20job.html" class="btn btn-primary w-100 w-lg-auto text-nowrap text-decoration-none">Post a Job <i class="fa-solid fa-bolt ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="about-hero text-center">
+        <div class="container reveal">
+            <div class="inline-flex align-items-center mb-3">
+                <span class="badge rounded-pill bg-dark border border-secondary text-white px-4 py-2" style="font-size: 0.9rem; letter-spacing: 2px;">OUR MISSION</span>
+            </div>
+            <h1 class="display-3 font-heading fw-bold"><span class="text-gradient-alt">Redefining</span> How The World Hires</h1>
+            <p class="fs-5 text-muted max-w-700 mx-auto mt-4" style="line-height: 1.8;">
+                We saw a broken system: endless resumes, ghosting, and biased recruiting. JobPortal was built to eliminate the noise using cutting-edge AI. We connect world-class talent with elite teams at the speed of thought.
+            </p>
+        </div>
+    </header>
+
+    <!-- Statistics Section -->
+    <section class="container py-5 mt-5 border-bottom border-dark pb-5">
+        <div class="row text-center g-5 reveal">
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 font-heading fw-bold text-white mb-2">2M+</h2>
+                <p class="text-muted text-uppercase" style="letter-spacing: 1px;">Active Users</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 font-heading fw-bold text-white mb-2">50k+</h2>
+                <p class="text-muted text-uppercase" style="letter-spacing: 1px;">Partners</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 font-heading fw-bold text-white mb-2">150+</h2>
+                <p class="text-muted text-uppercase" style="letter-spacing: 1px;">Countries</p>
+            </div>
+            <div class="col-md-3 col-6">
+                <h2 class="display-5 font-heading fw-bold text-white mb-2">$0</h2>
+                <p class="text-muted text-uppercase" style="letter-spacing: 1px;">Bias in AI</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="container py-5 mt-5">
+        <div class="text-center mb-5 pb-3 reveal">
+            <h2 class="display-4 font-heading fw-bold">Our <span class="text-gradient">Core Values</span></h2>
+            <p class="fs-5 text-muted max-w-700 mx-auto mt-3">The invisible algorithms driving our culture and code.</p>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Value 1 -->
+            <div class="col-md-4 reveal" style="transition-delay: 100ms;">
+                <div class="value-card">
+                    <div class="icon-box" style="color: #00F0FF;">
+                        <i class="fa-solid fa-code-merge"></i>
+                    </div>
+                    <h3 class="brand-font mb-3">Integrity First</h3>
+                    <p class="text-muted">We build algorithms that prioritize human potential over keywords. Zero bias, complete transparency in how profiles are matched to roles.</p>
+                </div>
+            </div>
+            <!-- Value 2 -->
+            <div class="col-md-4 reveal" style="transition-delay: 300ms;">
+                <div class="value-card">
+                    <div class="icon-box" style="color: #FF007F;">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="brand-font mb-3">Ship Fast</h3>
+                    <p class="text-muted">In the rapidly evolving tech landscape, speed is survival. We drop new features weekly, giving our candidates an unfair advantage.</p>
+                </div>
+            </div>
+            <!-- Value 3 -->
+            <div class="col-md-4 reveal" style="transition-delay: 500ms;">
+                <div class="value-card">
+                    <div class="icon-box" style="color: #FFEA00;">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3 class="brand-font mb-3">Remote Native</h3>
+                    <p class="text-muted">Talent is everywhere, but opportunity is not. We are fiercely dedicated to breaking geographical barriers to unleash global innovation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="container py-5 mt-5 mb-5 pb-5">
+        <div class="text-center mb-5 pb-3 reveal">
+            <h2 class="display-4 font-heading fw-bold">Meet The <span class="text-gradient-alt">Founders</span></h2>
+        </div>
+        
+        <div class="row justify-content-center text-center g-5">
+            <div class="col-md-4 reveal" style="transition-delay: 100ms;">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="team-avatar">E</div>
+                    <h4 class="brand-font text-white mb-1">Elias Vance</h4>
+                    <p class="text-muted mb-3" style="color: var(--electric-blue) !important;">CEO & Co-Founder</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="#" class="text-muted hover-primary"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-muted hover-primary"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 reveal" style="transition-delay: 300ms;">
+                <div class="d-flex flex-column align-items-center">
+                    <div class="team-avatar" style="border-color: var(--neon-pink); background: linear-gradient(45deg, var(--deep-purple), var(--neon-pink));">M</div>
+                    <h4 class="brand-font text-white mb-1">Maya Chen</h4>
+                    <p class="text-muted mb-3" style="color: var(--neon-pink) !important;">CTO & Chief AI Architect</p>
+                    <div class="d-flex gap-3 justify-content-center">
+                        <a href="#" class="text-muted hover-primary"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="#" class="text-muted hover-primary"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-5 border-top border-dark" style="background: #020205;">
+        <div class="container pt-5">
+            <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand brand-font d-inline-block mb-4" href="index.html">
+                        JOB<span class="text-gradient-alt">PORTAL</span>
+                    </a>
+                    <p class="text-muted mb-4 pe-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        The definitive platform to discover hyper-growth opportunities and accelerate your trajectory.
+                    </p>
+                    <div class="d-flex gap-4 mt-5">
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-twitter" style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-linkedin-in" style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-github" style="transition: 0.3s;"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Platform</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="find%20jobs.html" class="text-muted text-decoration-none hover-primary">Browse Jobs</a>
+                        <a href="Compaines.html" class="text-muted text-decoration-none hover-primary">Companies</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Salaries</a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Resources</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Help Center</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Career Advice</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">API Docs</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-white mb-4 fw-bold">Access Premium Alerts</h5>
+                    <p class="text-muted mb-4">Subscribe to our advanced algorithms for exclusive role drops.</p>
+                    <div class="d-flex p-1 rounded-pill" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <input type="email" class="form-control border-0 bg-transparent text-white ms-3" placeholder="Enter remote email address" style="box-shadow: none;">
+                        <button class="btn btn-primary btn-sm px-4 rounded-pill m-1">Get Access</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted" style="font-size: 1rem;">
+                <p class="mb-2 mb-md-0">&copy; 2026 JobPortal Inc. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Pro Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

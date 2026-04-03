@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Companies | JobPortal Pro</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Vibrant Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .page-header {
+            padding: 10rem 0 5rem;
+            background: linear-gradient(to bottom, #05050A, rgba(10,10,15,0.9));
+            border-bottom: 1px solid rgba(255, 0, 127, 0.2);
+        }
+        .company-grid-card {
+            background: linear-gradient(145deg, rgba(20, 20, 30, 0.8), rgba(15, 15, 25, 0.95));
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition-fast);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .company-grid-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-pink);
+            box-shadow: 0 15px 40px rgba(255, 0, 127, 0.15);
+        }
+        .company-logo-large {
+            width: 80px; height: 80px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition-fast);
+        }
+        .company-grid-card:hover .company-logo-large {
+            border-color: var(--neon-pink);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top navbar-glass" id="mainNav">
+        <div class="container py-2">
+            <a class="navbar-brand brand-font" href="index.html">
+                JOB<span class="text-gradient-alt">PORTAL</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fa-solid fa-bars fs-1" style="text-shadow: 0 0 10px #FF007F;"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto gap-lg-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="find%20jobs.html">Find Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Compaines.html" style="color: var(--neon-pink) !important; text-shadow: 0 0 10px var(--neon-pink);">Companies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="About%20us.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex flex-column flex-lg-row align-items-center gap-3 mt-4 mt-lg-0">
+                    <a href="login.html" class="btn btn-light w-100 w-lg-auto text-decoration-none text-center">Login</a>
+                    <a href="post%20a%20job.html" class="btn btn-primary w-100 w-lg-auto text-nowrap text-decoration-none">Post a Job <i class="fa-solid fa-bolt ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header text-center">
+        <div class="container">
+            <h1 class="display-4 font-heading fw-bold reveal"><span class="text-gradient">Elite Tech</span> Giants & Startups</h1>
+            <p class="fs-5 text-muted max-w-700 mx-auto mt-3 reveal" style="transition-delay: 100ms;">Explore curated cultures, exclusive benefits, and open roles at the world's most innovative organizations.</p>
+            
+            <div class="search-container mt-5 reveal" style="transition-delay: 200ms; max-width: 700px;">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass" style="color: var(--neon-pink);"></i>
+                    <input type="text" placeholder="Search by Company Name or Industry...">
+                </div>
+                <button class="btn px-4 py-3 m-1 ms-0 text-white fw-bold shadow-none" style="background: linear-gradient(45deg, var(--neon-pink), var(--deep-purple)); border-radius: 50px;">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Filter Categories -->
+    <div class="container py-5 reveal">
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <button class="btn btn-primary rounded-pill px-4 shadow-none">All Sectors</button>
+            <button class="btn btn-outline-light rounded-pill px-4">FinTech</button>
+            <button class="btn btn-outline-light rounded-pill px-4">Deep Tech / AI</button>
+            <button class="btn btn-outline-light rounded-pill px-4">E-Commerce</button>
+            <button class="btn btn-outline-light rounded-pill px-4">Web3</button>
+            <button class="btn btn-outline-light rounded-pill px-4">HealthTech</button>
+        </div>
+    </div>
+
+    <!-- Companies Grid -->
+    <section class="container mb-5 pb-5">
+        <div class="row g-4">
+            
+            <!-- Company 1 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 100ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #635bff; box-shadow: 0 0 20px rgba(99, 91, 255, 0.2);">
+                        <i class="fa-brands fa-stripe"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">Stripe</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 4.9 &bull; FinTech &bull; 5k+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">Financial infrastructure platform for the internet. Building the economic backbone of the web.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">125 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(99, 91, 255, 0.2); border: 1px solid rgba(99, 91, 255, 0.4);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 2 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 200ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #FF9900; box-shadow: 0 0 20px rgba(255, 153, 0, 0.2);">
+                        <i class="fa-brands fa-aws"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">AWS</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 4.7 &bull; Cloud Computing &bull; 100k+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">The world's most comprehensive and broadly adopted cloud offering.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">342 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(255, 153, 0, 0.2); border: 1px solid rgba(255, 153, 0, 0.4);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 3 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 300ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #ffffff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);">
+                        <i class="fa-brands fa-github"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">GitHub</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 4.8 &bull; DevTools &bull; 3k+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">How people build software. The home for all developers globally.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">86 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 4 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 400ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #5865F2; box-shadow: 0 0 20px rgba(88, 101, 242, 0.2);">
+                        <i class="fa-brands fa-discord"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">Discord</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 4.9 &bull; Communication &bull; 1k+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">Imaging a place where you can belong to a school club, a gaming group, or a worldwide art community.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">41 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(88, 101, 242, 0.2); border: 1px solid rgba(88, 101, 242, 0.4);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 5 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 500ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #00F0FF; box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">SecureNet</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 4.6 &bull; CyberSecurity &bull; 800+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">Next-generation enterprise security powered by artificial intelligence and advanced cryptography.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">59 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(0, 240, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.2);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Company 6 -->
+            <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 600ms;">
+                <div class="company-grid-card">
+                    <div class="company-logo-large" style="color: #FFEA00; box-shadow: 0 0 20px rgba(255, 234, 0, 0.2);">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3 class="brand-font mb-2">DeepMind</h3>
+                    <p class="text-muted small mb-3"><i class="fa-solid fa-star text-warning"></i> 5.0 &bull; AI Research &bull; 1.5k+ Employees</p>
+                    <p class="text-muted small mb-4 flex-grow-1">Solving intelligence to advance science and benefit humanity across the globe.</p>
+                    <div class="mt-auto">
+                        <button class="btn btn-outline-light w-100 rounded-pill mb-2 fw-bold" style="border-color: rgba(255,255,255,0.1);">32 Open Roles</button>
+                        <button class="btn w-100 rounded-pill text-white fw-bold" style="background: rgba(255, 234, 0, 0.1); border: 1px solid rgba(255, 234, 0, 0.2);">View Profile</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="text-center mt-5 pt-4 reveal">
+            <button class="btn btn-outline-light px-5 py-3 rounded-pill fw-bold">Load More Companies <i class="fa-solid fa-rotate-right ms-2"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-5 py-5 border-top border-dark" style="background: #020205;">
+        <div class="container pt-5">
+            <div class="row g-5 mb-5 pb-5 border-bottom border-dark">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand brand-font d-inline-block mb-4" href="index.html">
+                        JOB<span class="text-gradient-alt">PORTAL</span>
+                    </a>
+                    <p class="text-muted mb-4 pe-4" style="font-size: 1.1rem; line-height: 1.8;">
+                        The definitive platform to discover hyper-growth opportunities and accelerate your trajectory.
+                    </p>
+                    <div class="d-flex gap-4 mt-5">
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-twitter" style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-linkedin-in" style="transition: 0.3s;"></i></a>
+                        <a href="#" class="text-muted fs-3"><i class="fa-brands fa-github" style="transition: 0.3s;"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Platform</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="find%20jobs.html" class="text-muted text-decoration-none hover-primary">Browse Jobs</a>
+                        <a href="Compaines.html" class="text-muted text-decoration-none hover-primary">Companies</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Salaries</a>
+                    </div>
+                </div>
+                
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h5 class="text-white mb-4 fw-bold">Resources</h5>
+                    <div class="d-flex flex-column gap-3">
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Help Center</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">Career Advice</a>
+                        <a href="#" class="text-muted text-decoration-none hover-primary">API Docs</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-4">
+                    <h5 class="text-white mb-4 fw-bold">Access Premium Alerts</h5>
+                    <p class="text-muted mb-4">Subscribe to our advanced algorithms for exclusive role drops.</p>
+                    <div class="d-flex p-1 rounded-pill" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                        <input type="email" class="form-control border-0 bg-transparent text-white ms-3" placeholder="Enter remote email address" style="box-shadow: none;">
+                        <button class="btn btn-primary btn-sm px-4 rounded-pill m-1">Get Access</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted" style="font-size: 1rem;">
+                <p class="mb-2 mb-md-0">&copy; 2026 JobPortal Inc. All rights reserved.</p>
+                <div class="d-flex gap-4">
+                    <a href="#" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Pro Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
